@@ -1,0 +1,56 @@
+<input class="form-control" type="text" placeholder="Recherche par title et category" [(ngModel)]="rechercheSugg"/>
+<p>{{rechercheSugg}}</p>
+<a routerLink="./addSugg"> Ajouter suggestion</a>
+
+<div class="row">
+  <div class="col-md-4 mb-4" *ngFor="let s of suggestions">
+    <ng-container *ngIf="s.title === rechercheSugg || rechercheSugg ===''">
+    <div class="card h-100 shadow-sm border-0 suggestion-card">
+
+      <div class="card-header bg-primary text-white fw-bold">
+        {{ s.title }}
+      </div>
+
+      <div class="card-body">
+
+        <p class="mb-1">
+          <strong>Status:</strong>
+          <span class="badge bg-success ms-1">{{ s.status }}</span>
+        </p>
+
+        <p class="mb-1">
+          <strong>Category:</strong>
+          <span class="badge bg-info text-dark ms-1">{{ s.category }}</span>
+        </p>
+
+        <p class="text-muted mt-2">
+          {{ s.description }}
+        </p>
+
+      </div>
+
+      <div class="card-footer d-flex justify-content-between align-items-center">
+        <span>👍 {{ s.nbLikes }}</span>
+        <button [hidden]="s.status === 'refusee'" class="btn btn-outline-primary btn-sm" (click)="incremente(s)">
+          Like
+        </button>
+        <button [routerLink]="['detailSugg', s.id]" class="btn btn-outline-primary btn-sm" >
+          Detail
+        </button>
+       <button class="btn btn-secondary" [routerLink]="['update',s.id]">update</button>
+
+        <div *ngIf="s.status !== 'refusee'">
+          <button class="btn btn-outline-secondary btn-sm" (click)="fav(s)">
+            Ajouter aux favoris
+          </button>
+              <button class="btn btn-outline-secondary btn-sm" (click)="supp(s.id)">
+            Delete
+          </button>
+        </div>
+      </div>
+
+    </div>
+    </ng-container>
+  </div>
+
+</div>

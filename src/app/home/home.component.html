@@ -1,0 +1,22 @@
+
+
+<input type="text" placeholder="enter color"  [(ngModel)]="color">    <!--  etape 1-->
+<p [style.backgroundColor]="color" >{{title}} </p>    <!-- etape 3  -->
+
+
+<table class="table" border="1">
+    <tr>
+        <th>title</th>
+        <th>price</th>
+        <th>quantity</th>
+        <th>Actions</th>
+    </tr>
+    <tr *ngFor="let p of products let i = index" >
+        <td> {{p.title}}</td>
+        <td> {{p.price}}</td>
+        <td> {{p.quantity}}</td>
+        <td> <button [disabled]="p.quantity == 0" class="btn btn-primary" (click)="buy(p)"> buy</button></td>
+    </tr>
+</table>
+
+<input type="button"  value="save"   (click)="save()">

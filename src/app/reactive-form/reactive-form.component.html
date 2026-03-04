@@ -1,0 +1,35 @@
+
+<h1>FormControl</h1>
+
+<label> userName</label>
+<input class="form-control" type="text" placeholder="enter name" [formControl]="username">
+
+<label>password</label>
+<input class="form-control" type="text" placeholder="enter password" [formControl]="pass">
+
+<button class="btn btn-primary" type="submit" value="save"  [disabled]="username.invalid || pass.invalid"  (click)="save()">Save</button>
+
+
+<h1>FormGroup</h1>
+<form [formGroup]="FormUser">
+<label> userName</label>
+<input class="form-control" type="text" placeholder="enter name" formControlName="username">
+<div class="alert alert-danger" *ngIf="FormUser.controls['username'].invalid && FormUser.controls['username'].touched">
+  <p *ngIf="FormUser.get('username')?.hasError('required')">userName obligatoire</p>
+  <p *ngIf="FormUser.get('username')?.hasError('minlength')">userName minLength 5 caracteres</p>
+</div>
+
+<label>password</label>
+<input class="form-control" type="text" placeholder="enter password" formControlName="pass" >
+
+<label>email</label>
+<input class="form-control" type="text" placeholder="enter email" formControlName="email" >
+
+<label>telephone</label>
+<input class="form-control" type="text" placeholder="enter telephone" formControlName="telephone" >
+
+<label>address</label>
+<input class="form-control" type="text" placeholder="enter address" formControlName="address" >
+
+<button class="btn btn-primary" type="submit" value="save" [disabled]="FormUser.invalid" >Save</button>
+</form>
